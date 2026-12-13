@@ -1,0 +1,162 @@
+Week 1 live verification
+Model used for this run: gemini-3.5-flash-lite
+The configured gemini-3.8-flash returned repeated upstream errors during the initial attempts.
+Tool entries record ToolMessages returned during agent execution. A returned ToolMessage can contain a handled tool error.
+
+/support/reply: 6/6 checks passed
+/interview/evaluate: 6/6 checks passed
+/career/analyze: 6/6 checks passed
+/helpdesk/chat: 6/6 checks passed
+/expenses/chat: 7/7 checks passed
+/shopping/chat: 7/7 checks passed
+
+Terminal output (earlier failed attempts are retained below)
+--- Initial Flash-Lite run ---
+PASS /support/reply 1 200
+PASS /interview/evaluate 1 200
+PASS /support/reply 2 200
+PASS /interview/evaluate 2 200
+PASS /support/reply 3 200
+PASS /support/reply 4 400
+PASS /interview/evaluate 3 200
+PASS /support/reply 5 200
+PASS /interview/evaluate 4 200
+PASS /interview/evaluate 5 400
+PASS /support/reply 6 200
+PASS /interview/evaluate 6 200
+[tool] /career/analyze tavily_search returned
+FAIL /career/analyze 1 200
+[tool] /career/analyze tavily_search returned
+FAIL /career/analyze 2 200
+[tool] /career/analyze tavily_search returned
+FAIL /career/analyze 3 200
+[diagnostic] runAgent 429
+[upstream] /career/analyze could not complete the request
+RETRY /career/analyze 502
+[tool] /career/analyze tavily_search returned
+FAIL /career/analyze 4 200
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 5 200
+PASS /career/analyze 6 400
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 1 200
+[tool] /expenses/chat get_total_expenses returned
+PASS /expenses/chat 1 200
+[tool] /shopping/chat search_product returned
+PASS /shopping/chat 1 200
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 2 200
+[tool] /expenses/chat get_category_expenses returned
+PASS /expenses/chat 2 200
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[diagnostic] runAgent 429
+[upstream] /helpdesk/chat could not complete the request
+RETRY /helpdesk/chat 502
+[diagnostic] runAgent 429
+[upstream] /helpdesk/chat could not complete the request
+RETRY /helpdesk/chat 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[diagnostic] runAgent 429
+[upstream] /helpdesk/chat could not complete the request
+FAIL /helpdesk/chat 3 502
+[diagnostic] runAgent 429
+[upstream] /helpdesk/chat could not complete the request
+RETRY /helpdesk/chat 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+FAIL /expenses/chat 3 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+FAIL /shopping/chat 2 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[tool] /expenses/chat get_budget_status returned
+PASS /expenses/chat 4 200
+[tool] /helpdesk/chat get_university_information returned
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 4 200
+[tool] /shopping/chat search_product returned
+PASS /shopping/chat 3 200
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 5 200
+[tool] /expenses/chat get_budget_status returned
+PASS /expenses/chat 5 200
+[tool] /shopping/chat filter_products returned
+PASS /shopping/chat 4 200
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 6 200
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[tool] /expenses/chat get_expense_breakdown returned
+[tool] /expenses/chat get_total_expenses returned
+PASS /expenses/chat 6 200
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+FAIL /shopping/chat 5 502
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+FAIL /expenses/chat 7 502
+[diagnostic] runAgent 429
+[upstream] /shopping/chat could not complete the request
+RETRY /shopping/chat 502
+[tool] /shopping/chat filter_products returned
+[tool] /shopping/chat filter_products returned
+PASS /shopping/chat 6 200
+PASS /shopping/chat 7 200
+--- Career source-link verification ---
+[diagnostic] runAgent 429
+[upstream] /career/analyze could not complete the request
+RETRY /career/analyze 502
+[diagnostic] runAgent 429
+[upstream] /career/analyze could not complete the request
+RETRY /career/analyze 502
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 1 200
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 2 200
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 3 200
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 4 200
+[tool] /career/analyze tavily_search returned
+PASS /career/analyze 5 200
+PASS /career/analyze 6 400
+--- Targeted retries and shopping source-link verification ---
+[tool] /helpdesk/chat get_university_information returned
+PASS /helpdesk/chat 3 200
+[diagnostic] runAgent 429
+[upstream] /expenses/chat could not complete the request
+RETRY /expenses/chat 502
+[tool] /expenses/chat get_expense_breakdown returned
+PASS /expenses/chat 3 200
+[tool] /expenses/chat get_category_expenses returned
+PASS /expenses/chat 7 200
+[tool] /shopping/chat filter_products returned
+PASS /shopping/chat 2 200
+[tool] /shopping/chat search_product returned
+[tool] /shopping/chat tavily_search returned
+PASS /shopping/chat 5 200

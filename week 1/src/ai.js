@@ -37,7 +37,9 @@ export function createAi({ GEMINI_API_KEY, GEMINI_MODEL, TAVILY_API_KEY }) {
       agents.set(assignment, createAgent({
         model: chatModel(),
         tools,
-        systemPrompt: dataRules + '\n' + assignment.instructions,
+        systemPrompt: dataRules + '\n' + assignment.instructions + (assignment.tools.includes('search')
+          ? '\nIdentify useful sources by name in your answer. The server will attach links retrieved by Tavily.'
+          : ''),
       }));
     }
     return agents.get(assignment);
@@ -76,23 +78,29 @@ export function createAi({ GEMINI_API_KEY, GEMINI_MODEL, TAVILY_API_KEY }) {
       if (assignment.requiresTool && !toolMessages.some((message) => message.status !== 'error')) {
         throw new Error('No successful lookup');
       }
-      if (assignment.requiresSearch && !toolMessages.some(hasSearchResults)) {
+      const sources = [...new Set(toolMessages.flatMap(getSearchUrls))].slice(0, 5);
+      if (assignment.requiresSearch && sources.length === 0) {
         throw new Error('Search returned no usable evidence');
       }
 
       const finalMessage = result.messages.at(-1);
-      if (finalMessage?.type === 'ai' && !finalMessage.tool_calls?.length) return finalMessage.text;
-      return '';
+      if (finalMessage?.type !== 'ai' || finalMessage.tool_calls?.length) return '';
+      const answer = finalMessage.text.trim();
+      if (!answer || sources.length === 0) return answer;
+      return answer + '\n\nRetrieved sources\n' + sources.map((url) => '- ' + url).join('\n');
     },
   };
 }
 
-function hasSearchResults(message) {
-  if (message.status === 'error' || !message.name?.includes('tavily')) return false;
+function getSearchUrls(message) {
+  if (message.status === 'error' || message.name !== 'tavily_search') return [];
   try {
     const evidence = JSON.parse(message.content);
-    return evidence.results?.some((item) => typeof item.url === 'string') ?? false;
+    if (!Array.isArray(evidence.results)) return [];
+    return evidence.results.flatMap(({ url }) =>
+      typeof url === 'string' && /^https?:\/\/\S+$/.test(url) ? [url] : [],
+    );
   } catch {
-    return false;
+    return [];
   }
 }
